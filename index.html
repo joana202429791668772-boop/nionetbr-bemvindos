@@ -1,1 +1,591 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moriahnet & Vialux Internet | Soluções em Comunicação e Tecnologia</title>
+    <!-- Google Fonts & Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9fafc;
+            color: #1e293b;
+            line-height: 1.5;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        /* header */
+        .header {
+            background: linear-gradient(135deg, #0b2b4f 0%, #133e63 100%);
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .header .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo-area h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .logo-area p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+        .contact-top {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .contact-top a {
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+            transition: opacity 0.2s;
+        }
+        .contact-top a:hover {
+            opacity: 0.8;
+            text-decoration: underline;
+        }
+        .contact-top i {
+            font-size: 1.2rem;
+        }
+        /* hero */
+        .hero {
+            background: white;
+            padding: 48px 0;
+            border-bottom: 1px solid #e9edf2;
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-content {
+            flex: 1 1 400px;
+        }
+        .hero-content h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+        .hero-content p {
+            font-size: 1.1rem;
+            color: #334155;
+            margin-bottom: 24px;
+            max-width: 550px;
+        }
+        .btn {
+            display: inline-block;
+            background-color: #0b2b4f;
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 40px;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(11,43,79,0.2);
+        }
+        .btn:hover {
+            background-color: #133e63;
+            transform: scale(1.02);
+        }
+        .hero-image {
+            flex: 1 1 300px;
+            background: #e2e8f0;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.15);
+        }
+        .hero-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .placeholder-img {
+            background: linear-gradient(135deg, #aac8e0, #7fa9c7);
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e3a5f;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+        /* cards serviços rápidos */
+        .services-highlight {
+            padding: 40px 0;
+            background: #f1f5f9;
+        }
+        .section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 24px;
+        }
+        .service-card {
+            background: white;
+            border-radius: 20px;
+            padding: 24px 16px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            transition: 0.2s;
+            border: 1px solid #e2e8f0;
+        }
+        .service-card i {
+            font-size: 2.5rem;
+            color: #0b2b4f;
+            margin-bottom: 16px;
+        }
+        .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        /* quem somos */
+        .about {
+            padding: 60px 0;
+            background: white;
+        }
+        .about-flex {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .about-text {
+            flex: 2 1 400px;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            margin-bottom: 16px;
+            color: #2d3a4f;
+        }
+        .about-highlights {
+            list-style: none;
+            margin-top: 20px;
+        }
+        .about-highlights li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .about-highlights i {
+            color: #0b2b4f;
+            width: 24px;
+        }
+        .about-image {
+            flex: 1 1 260px;
+            background: #d9e2ef;
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 220px;
+        }
+        /* dados cadastrais */
+        .company-data {
+            background: #f1f5f9;
+            padding: 40px 0;
+        }
+        .data-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+        .data-item {
+            background: white;
+            border-radius: 16px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+            border: 1px solid #e2e8f0;
+        }
+        .data-item strong {
+            color: #0b2b4f;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 1.1rem;
+        }
+        .cnae-list {
+            margin-top: 12px;
+            padding-left: 20px;
+            color: #2d3a4f;
+        }
+        .cnae-list li {
+            margin-bottom: 6px;
+            font-size: 0.95rem;
+        }
+        /* sócios */
+        .partners {
+            padding: 40px 0;
+            background: white;
+        }
+        .partner-names {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin: 30px 0 10px;
+        }
+        .partner-names span {
+            background: #e9edf2;
+            padding: 10px 22px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #1e293b;
+            font-size: 1rem;
+        }
+        /* localização + mapa fixo */
+        .location {
+            padding: 40px 0;
+            background: #f1f5f9;
+        }
+        .address-block {
+            background: white;
+            border-radius: 24px;
+            padding: 30px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            border: 1px solid #e2e8f0;
+        }
+        .address-line {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        .address-detail {
+            flex: 1 1 250px;
+        }
+        .address-detail i {
+            color: #0b2b4f;
+            width: 30px;
+            font-size: 1.2rem;
+        }
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            background: #cbd5e1;
+            min-height: 200px;
+            position: relative;
+        }
+        .map-placeholder {
+            background: #b0c4da;
+            padding: 40px;
+            text-align: center;
+            color: #0b2b4f;
+            font-weight: 600;
+        }
+        .map-placeholder a {
+            color: #0b2b4f;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+        /* contato e política */
+        .contact-section {
+            padding: 50px 0;
+            background: white;
+        }
+        .contact-flex {
+            display: flex;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .contact-info {
+            flex: 1 1 280px;
+        }
+        .contact-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #0b2b4f;
+            margin-bottom: 24px;
+        }
+        .contact-method {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .contact-method i {
+            font-size: 1.5rem;
+            color: #0b2b4f;
+            width: 32px;
+        }
+        .privacy-policy {
+            flex: 1 1 280px;
+            background: #f8fafc;
+            padding: 28px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+        }
+        .privacy-policy h4 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+            color: #0b2b4f;
+        }
+        .privacy-policy p {
+            margin-bottom: 16px;
+            color: #334155;
+            font-size: 0.95rem;
+        }
+        .privacy-policy a {
+            color: #0b2f5e;
+            font-weight: 600;
+            text-decoration: underline;
+        }
+        /* footer */
+        .footer {
+            background: #0b2b4f;
+            color: white;
+            padding: 30px 0;
+            font-size: 0.95rem;
+        }
+        .footer .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .footer small {
+            opacity: 0.8;
+        }
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 24px;
+            opacity: 0.9;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        @media (max-width: 700px) {
+            .header .container { flex-direction: column; gap: 16px; }
+            .contact-top { justify-content: center; }
+            .footer .container { flex-direction: column; text-align: center; }
+            .footer-links a { margin: 0 12px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo-area">
+                <h1>Moriahnet & Vialux</h1>
+                <p><i class="fas fa-globe"></i> Internet · Comunicação · Tecnologia</p>
+            </div>
+            <div class="contact-top">
+                <a href="#contato"><i class="fas fa-envelope"></i> fernanda@... (ver e-mail)</a>
+                <a href="#contato"><i class="fas fa-phone-alt"></i> (16) 3445-.... (ver telefone)</a>
+            </div>
+        </div>
+    </header>
 
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <h2>Conectividade que aproxima</h2>
+                <p>SCM, provedor de internet, suporte em informática e muito mais. Atendemos Sales Oliveira e região com excelência.</p>
+                <a href="#contato" class="btn"><i class="fas fa-headset"></i> Fale com a gente</a>
+            </div>
+            <div class="hero-image">
+                <div class="placeholder-img">
+                    <i class="fas fa-wifi" style="font-size: 4rem; margin-right: 10px;"></i> 
+                    <span>Rede multimídia</span>
+                </div>
+                <!-- imagem real: sugerido usar foto da equipe ou torre de internet -->
+            </div>
+        </div>
+    </section>
+
+    <section class="services-highlight">
+        <div class="container">
+            <h2 class="section-title">Nossas soluções</h2>
+            <div class="card-grid">
+                <div class="service-card"><i class="fas fa-satellite-dish"></i><h3>SCM / Provedor</h3></div>
+                <div class="service-card"><i class="fas fa-chalkboard-teacher"></i><h3>Treinamentos</h3></div>
+                <div class="service-card"><i class="fas fa-tools"></i><h3>Manutenção elétrica</h3></div>
+                <div class="service-card"><i class="fas fa-laptop"></i><h3>Suporte em TI</h3></div>
+                <div class="service-card"><i class="fas fa-store"></i><h3>Venda de equipamentos</h3></div>
+                <div class="service-card"><i class="fas fa-phone-repair"></i><h3>Reparo de comunicação</h3></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about">
+        <div class="container about-flex">
+            <div class="about-text">
+                <h3>Quem somos</h3>
+                <p>A <strong>Moriahnet & Vialux Internet LTDA</strong> atua desde 2022 em Sales Oliveira/SP. Somos uma microempresa dinâmica, especializada em serviços de comunicação multimídia (SCM), provedor de internet, treinamentos profissionalizantes e soluções em tecnologia.</p>
+                <p>Nosso time de sócios-administradores une experiência em infraestrutura de redes, comércio de eletrônicos e suporte técnico. Levamos internet de qualidade e atendimento personalizado para sua casa ou negócio.</p>
+                <ul class="about-highlights">
+                    <li><i class="fas fa-check-circle"></i> Fundada em 11/05/2022 — 3 anos, 9 meses, 30 dias</li>
+                    <li><i class="fas fa-check-circle"></i> Capital Social R$ 50.000,00</li>
+                    <li><i class="fas fa-check-circle"></i> Matriz ativa | Simples Nacional</li>
+                </ul>
+            </div>
+            <div class="about-image">
+                <div class="placeholder-img" style="min-height:200px;">
+                    <i class="fas fa-users" style="font-size: 3rem;"></i>  Equipe
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dados da empresa / CNPJ etc -->
+    <section class="company-data">
+        <div class="container">
+            <h2 class="section-title">Informações cadastrais</h2>
+            <div class="data-grid">
+                <div class="data-item"><strong><i class="fas fa-id-card"></i> CNPJ</strong> 46.345.869/0001-79</div>
+                <div class="data-item"><strong><i class="fas fa-building"></i> Razão Social</strong> Moriahnet & Vialux Internet LTDA</div>
+                <div class="data-item"><strong><i class="fas fa-map-pin"></i> Inscrição Estadual</strong> 597.025.197.117 (SP)</div>
+                <div class="data-item"><strong><i class="fas fa-chart-line"></i> Porte</strong> Micro Empresa · Simples Nacional desde 05/2022</div>
+                <div class="data-item"><strong><i class="fas fa-gavel"></i> Natureza Jurídica</strong> Sociedade Empresária Limitada</div>
+                <div class="data-item"><strong><i class="fas fa-coins"></i> Capital Social</strong> R$ 50.000,00</div>
+            </div>
+            <div style="margin-top: 30px;">
+                <h3 style="color:#0b2b4f; margin-bottom:16px;">Atividades (CNAEs)</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 10px 20px; background: white; border-radius: 28px; padding: 20px;">
+                    <ul style="columns: 2; gap: 30px; list-style: disc; padding-left: 20px; width: 100%;">
+                        <li><strong>61.10-8-03</strong> – Serviços de comunicação multimídia (SCM) <em>(principal)</em></li>
+                        <li>61.90-6-01 – Provedores de acesso às redes</li>
+                        <li>85.99-6-04 – Treinamento desenvolvimento profissional</li>
+                        <li>85.99-6-03 – Treinamento em informática</li>
+                        <li>43.21-5-00 – Instalação e manutenção elétrica</li>
+                        <li>95.11-8-00 – Reparação de computadores</li>
+                        <li>95.12-6-00 – Reparação de equip. comunicação</li>
+                        <li>47.51-2-01 – Comércio varejista de informática</li>
+                        <li>47.52-1-00 – Comércio equipamentos telefonia</li>
+                        <li>46.51-6-01 – Atacado de equip. informática</li>
+                        <li>46.52-4-00 – Atacado componentes eletrônicos</li>
+                        <li>82.19-9-99 – Preparação de documentos</li>
+                        <li>82.99-7-07 – Sala de acesso à internet</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sócios -->
+    <section class="partners">
+        <div class="container">
+            <h2 class="section-title">Sócios-administradores</h2>
+            <div class="partner-names">
+                <span>Andre Luis Fernandes Coelho</span>
+                <span>Barbara Fernanda da Silva</span>
+                <span>Douglas Augusto Franco Melon</span>
+                <span>Joao Rafael da Silva</span>
+            </div>
+            <p style="text-align: center; margin-top: 20px;">Qualificação do responsável: <strong>Sócio-Administrador</strong></p>
+        </div>
+    </section>
+
+    <!-- Localização / endereço -->
+    <section class="location">
+        <div class="container">
+            <h2 class="section-title">Onde estamos</h2>
+            <div class="address-block">
+                <div class="address-line">
+                    <div class="address-detail"><i class="fas fa-map-marker-alt"></i> <strong>Matriz:</strong> Avenida Dom Pedro II, 347 - Centro, Sales Oliveira - SP, CEP 14660-000</div>
+                    <div class="address-detail"><i class="fas fa-envelope"></i> Correspondência: mesma Avenida Dom Pedro II 347, Centro, Sales Oliveira SP, 14660-000</div>
+                </div>
+                <div class="map-container">
+                    <div class="map-placeholder">
+                        <i class="fas fa-map" style="font-size: 2.5rem; margin-bottom: 10px; display: block;"></i>
+                        <span>📌 Av. Dom Pedro II, 347 - Centro, Sales Oliveira/SP</span><br>
+                        <a href="https://www.google.com/maps/search/?api=1&query=Avenida+Dom+Pedro+II+347+Sales+Oliveira" target="_blank"><i class="fas fa-external-link-alt"></i> Abrir no Google Maps</a>
+                    </div>
+                    <!-- Incorporação real do mapa pode ser usada, mas para simplicidade usamos placeholder -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato e Política de Privacidade -->
+    <section class="contact-section" id="contato">
+        <div class="container contact-flex">
+            <div class="contact-info">
+                <h3>Contato</h3>
+                <div class="contact-method">
+                    <i class="fas fa-phone"></i>
+                    <div><strong>Telefone:</strong> (16) 3445-.... <span style="color:#64748b;">(ver número completo)</span></div>
+                </div>
+                <div class="contact-method">
+                    <i class="fas fa-envelope"></i>
+                    <div><strong>E-mail:</strong> fi****@****.net.br <span style="color:#64748b;">(protegido)</span></div>
+                </div>
+                <div class="contact-method">
+                    <i class="fas fa-clock"></i>
+                    <div><strong>Atendimento:</strong> Segunda a sexta, 8h às 18h</div>
+                </div>
+                <div style="margin-top: 20px;">
+                    <a href="#" class="btn" style="background: #2563eb; padding: 12px 24px;"><i class="fab fa-whatsapp"></i> WhatsApp comercial</a>
+                </div>
+            </div>
+
+            <!-- POLÍTICA DE PRIVACIDADE (resumo) -->
+            <div class="privacy-policy">
+                <h4><i class="fas fa-lock"></i> Política de Privacidade</h4>
+                <p>A Moriahnet & Vialux Internet LTDA respeita sua privacidade. As informações coletadas via formulários ou contratos são usadas apenas para prestação dos serviços (SCM, suporte, vendas) e cumprimento de obrigações legais. Não compartilhamos dados com terceiros sem consentimento, exceto quando exigido por lei.</p>
+                <p>Armazenamos seus dados com segurança e você pode solicitar correção ou exclusão a qualquer momento entrando em contato pelos canais oficiais. O uso do nosso site implica aceite desta política.</p>
+                <p><a href="#"><i class="fas fa-file-pdf"></i> Ler versão completa (PDF)</a></p>
+                <p style="font-size:0.85rem; color:#475569;">Atualizado em 2025.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer com repeat de informações -->
+    <footer class="footer">
+        <div class="container">
+            <small>© 2025 Moriahnet & Vialux Internet LTDA - CNPJ 46.345.869/0001-79 - Todos os direitos reservados.</small>
+            <div class="footer-links">
+                <a href="#"><i class="fas fa-file-contract"></i> Política de Privacidade</a>
+                <a href="#"><i class="fas fa-map-marked-alt"></i> Endereço</a>
+                <a href="#"><i class="fas fa-id-card"></i> Dados legais</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- pequeno aviso de dados parciais (os telefones/emails foram ocultados conforme original) -->
+    <div style="background: #f1f5f9; text-align: center; padding: 10px; font-size: 0.85rem; color: #4b5563;">
+        <i class="fas fa-shield-alt"></i> Informações públicas de acordo com a Receita Federal. E-mail e telefone completos disponíveis para clientes.
+    </div>
+</body>
+</html>
